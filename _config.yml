@@ -1,0 +1,20 @@
+# 11 A Düş Defteri site ayarları
+title: 11 A Düş Defteri
+tagline: Edebiyat Dergisi
+description: 11 A öğrencilerinin şiir, öykü ve denemelerini paylaştığı edebiyat dergisi.
+lang: tr
+sayi: 1
+
+# Yazıların gönderileceği e-posta. Boş kalırsa sitede "öğretmenine ilet" yazar.
+eposta: ""
+
+timezone: Europe/Istanbul
+future: true
+permalink: /yazi/:title/
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+exclude: [README.md]
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: yazi }

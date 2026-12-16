@@ -1,0 +1,17 @@
+---
+layout: ana
+---
+<article class="yazi{% if page.tur == 'Şiir' %} siir{% endif %}">
+  <header>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="kunye"><span class="yazar">{{ page.yazar | escape }}</span> {{ page.tur | escape }}, <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%d.%m.%Y" }}</time></p>
+  </header>
+  <div class="metin">
+{{ content }}
+  </div>
+  <nav class="komsu" aria-label="Diğer yazılar">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>Önceki yazı</small>{{ page.previous.title | escape }}</a>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}"><small>Sonraki yazı</small>{{ page.next.title | escape }}</a>{% endif %}
+    <a href="{{ '/' | relative_url }}#yazilar"><small>İçindekiler</small>Bütün yazılar</a>
+  </nav>
+</article>
